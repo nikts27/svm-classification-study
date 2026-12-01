@@ -1,0 +1,96 @@
+% Compile with XeLaTeX + Biber (Overleaf: Menu -> Compiler -> XeLaTeX).
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{greek}
+\setotherlanguage{english}
+\setmainfont{Linux Libertine O}
+\setsansfont{Linux Biolinum O}
+\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+
+\usepackage[a4paper,top=2.0cm,bottom=2.0cm,left=2.1cm,right=2.1cm]{geometry}
+\usepackage{amsmath}
+\usepackage{unicode-math}
+\setmathfont{Latin Modern Math}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{subcaption}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=*}
+\usepackage[font=small,labelfont=bf,skip=3pt]{caption}
+\usepackage{multicol}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.0ex plus 0.3ex}{0.5ex}
+\titlespacing*{\subsection}{0pt}{0.8ex plus 0.2ex}{0.3ex}
+\titlespacing*{\paragraph}{0pt}{0.7ex plus 0.2ex}{0.6em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage[style=numeric-comp,sorting=none,maxbibnames=3,minbibnames=1,giveninits=true,doi=false,isbn=false,url=false]{biblatex}
+\addbibresource{references.bib}
+\renewcommand*{\bibfont}{\footnotesize}
+\setlength{\biblabelsep}{0.4em}\setlength{\bibitemsep}{0pt}
+
+\graphicspath{{figures/}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\nb}[1]{\textsf{nb~#1}}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Συγκριτική πειραματική μελέτη Support Vector Machines\\[2pt] σε προβλήματα πολυταξικής κατηγοριοποίησης}\\[4pt]
+{\itshape Ανάλυση πυρήνων, κανονικοποίησης και υπολογιστικής αποδοτικότητας στα CIFAR-10 και EA SPORTS FC 27}\\[6pt]
+Νικόλαος Τσαρίδης -- ΑΕΜ 233\\[1pt]
+Υπολογιστική Νοημοσύνη -- Στατιστική Μάθηση, ΠΜΣ, Α.Π.Θ. \quad·\quad Δεκέμβριος 2026\\[2pt]
+{\small Εργασία Α (SVM). Κώδικας και πλήρη αποτελέσματα: notebooks \nb{01}--\nb{07} του παραδοτέου.}
+\end{center}
+
+\begin{abstract}\small\noindent
+Μελετάμε γραμμικά, πολυωνυμικά και RBF SVM σε δύο πολυταξικά προβλήματα με πολύ διαφορετική αναπαράσταση: εικόνες του CIFAR-10 (3.072 τιμές RGB) και θέσεις ποδοσφαιριστών του EA SPORTS FC 27 (37 χαρακτηριστικά με σαφή σημασία), με σημεία αναφοράς τους 1-NN και NCC.
+Στο CIFAR-10 ο RBF φτάνει 57,0\% στο test έναντι 42,4\% του γραμμικού SVM, 35,4\% του 1-NN και 27,7\% του NCC, με κόστος σχεδόν 2 ώρες εκπαίδευσης που αυξάνεται εμπειρικά περίπου ως $n^{2{,}1}$.
+Στο FC 27 οι τρεις πυρήνες δίνουν ${\sim}76\%$ χωρίς στατιστικά ανιχνεύσιμη διαφορά.
+Η PCA επιταχύνει ${\sim}13{,}5$ φορές τον RBF στο CIFAR-10 με απώλεια ${\sim}1{,}7$ μονάδων, ενώ στο FC 27 μειώνει την ακρίβεια κατά 5--7 μονάδες.
+Η δική μας πρόβλεψη SVC σε NumPy ταυτίστηκε με τη LIBSVM σε όλα τα δείγματα ελέγχου 43 μοντέλων.
+\end{abstract}
+
+\section{Εισαγωγή και σύντομη θεωρία}
+\input{sections/01_introduction}
+
+\section{Σύνολα δεδομένων και προεπεξεργασία}
+\input{sections/02_data}
+
+\section{Πειραματική μεθοδολογία και προσωπική συνεισφορά}
+\input{sections/03_methodology}
+
+\section{Αποτελέσματα στο CIFAR-10}
+\input{sections/04_results_cifar}
+
+\section{Αποτελέσματα στο EA SPORTS FC 27}
+\input{sections/05_results_fc27}
+
+\section{Συγκριτική συζήτηση, περιορισμοί και συμπεράσματα}
+\input{sections/06_conclusions}
+
+\vspace{-1ex}\section*{Βιβλιογραφία}
+\vspace{-1ex}\begin{multicols}{2}
+\printbibliography[heading=none]
+\end{multicols}
+
+\end{document}

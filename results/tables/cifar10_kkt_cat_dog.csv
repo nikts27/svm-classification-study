@@ -1,0 +1,4 @@
+kernel,C,sum(alpha*y),training errors in the pair,alpha = 0: share,alpha = 0: KKT satisfied,0 < alpha < C: share,0 < alpha < C: KKT satisfied,alpha = C: share,alpha = C: KKT satisfied
+linear,0.01,0.0,0.3359,0.1561,1.0,0.0361,1.0,0.8078,1.0
+poly,1.0,0.0,0.0508,0.2062,1.0,0.4713,1.0,0.3225,1.0
+rbf,10.0,1.8189894035458565e-12,0.0043,0.1265,1.0,0.803,1.0,0.0705,1.0

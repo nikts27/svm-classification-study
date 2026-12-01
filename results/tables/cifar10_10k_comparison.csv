@@ -1,0 +1,8 @@
+model,C,gamma_mult,degree,train_acc,eval_acc,eval_ci95,fit_s,timing,serial_fit_s,sv_fraction
+"RBF kernel (SVC, OvO)",10.0,1.0,,0.9942,0.4794,0.0138475252563337,573.748309783,parallel (n_jobs=4),316.22584168299977,0.9607
+"Polynomial kernel (SVC, OvO)",1.0,1.0,3.0,0.9421,0.4684,0.0138315865460474,425.6918985410002,parallel (n_jobs=4),,0.9205
+"Linear kernel (SVC, OvO)",0.01,,,0.5003,0.3974,0.0135643680190711,441.0678487250002,parallel (n_jobs=4),237.3224900390001,0.9362
+"Linear SVM (LinearSVC, OvR)",0.0001,,,0.3718,0.3508,0.0132278760606228,8.341184010999996,parallel (n_jobs=4),,
+"Linear SVM (SGD, OvR)",0.01,,,0.451,0.3372,0.0131040669126496,63.29146512999978,parallel (n_jobs=4),,
+1-NN,,,,1.0,0.2896,0.0125725052121206,0.0157246809999946,serial,,
+Nearest Class Centroid,,,,0.2751,0.2688,0.0122886391833758,0.3491678560000082,serial,,

@@ -1,0 +1,8 @@
+quantity,CIFAR-10 (pixels),FC 27 (player attributes)
+features,3072.0,37.0
+classes,10.0,12.0
+training samples,50000.0,13852.0
+kernel gain over linear SVM (pp),14.609999999999996,-0.0842176183257548
+best SVM minus 1-NN (pp),21.609999999999996,11.908371231261583
+unique SV fraction (RBF),0.9077,0.46202714409471557
+PCA effect on RBF (pp),-1.6899999999999915,-5.272022907192186
