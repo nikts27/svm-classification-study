@@ -1,5 +1,7 @@
 # Support Vector Machines σε δύο προβλήματα πολυταξικής ταξινόμησης: CIFAR-10 και EA SPORTS FC 27
 
+**Repository:** https://github.com/nikts27/svm-classification-study (έκδοση υποβολής: release `v1.0-submission`)
+
 Υποχρεωτική εργασία (Μέρος Α) στο μάθημα «Υπολογιστική Νοημοσύνη – Στατιστική Μάθηση», Α.Π.Θ., 2026.
 
 ## Σκοπός και ερευνητικά ερωτήματα
